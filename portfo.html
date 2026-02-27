@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshini | Digital Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* --- CSS VARIABLES (The Aesthetic Palette) --- */
+        :root {
+            --bg-color: #0a0e17; /* Deep Space Black */
+            --glass-bg: rgba(255, 255, 255, 0.03); /* Highly translucent */
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary-accent: #00f2fe; /* Neon Cyan */
+            --secondary-accent: #4facfe; /* Electric Blue */
+            --text-main: #ffffff;
+            --text-secondary: #b0b8c4;
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* --- GLOBAL RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(79, 172, 254, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(0, 242, 254, 0.15) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul { list-style: none; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* --- AESTHETIC REUSABLE ELEMENTS --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- 1. HERO / PROFILE SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-accent);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .hero-details {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1.5rem;
+            animation: fadeInUp 1s ease 0.9s backwards;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-accent);
+            transform: translateY(-5px);
+            text-shadow: 0 0 10px var(--primary-accent);
+        }
+
+        /* --- 2. SKILLS SECTION (Visual Badges) --- */
+        #skills {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.2rem;
+            color: var(--primary-accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent-gradient);
+            color: #000;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        /* --- 3. ACADEMIC SECTION --- */
+        .academic-info {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cgpa-display {
+            font-size: 4rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+
+        .university-name {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-list {
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- 4. PROJECTS SECTION (Hover Effects) --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 242, 254, 0.15);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .project-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tool-tag {
+            font-size: 0.75rem;
+            color: var(--primary-accent);
+            background: rgba(0, 242, 254, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* --- 5 & 6. CERTS & ACHIEVEMENTS --- */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            gap: 15px;
+        }
+
+        .list-item i {
+            color: var(--secondary-accent);
+            margin-top: 5px;
+        }
+
+        .list-content h4 {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .list-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-entry {
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* --- CERTIFICATE IMAGES (Base Style) --- */
+        .certificate-img {
+            display: block;
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .certificate-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.3);
+            cursor: pointer;
+        }
+
+        /* --- SPECIFIC FIX FOR THE ROTATED ACM POSTER --- */
+        .rotated-img-wrapper {
+            width: 250px;
+            height: 180px; /* Explicitly sets the height so it doesn't overlap text */
+            position: relative;
+            margin-top: 15px;
+        }
+
+        #acm-poster {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            height: 250px; /* This limits its rotated width */
+            width: auto;
+            max-width: none; /* Overrides the base class */
+            margin: 0;
+            /* Adjust shadow so it points down after rotation */
+            box-shadow: -4px 4px 15px rgba(0, 0, 0, 0.2); 
+        }
+
+        #acm-poster:hover {
+            transform: translate(-50%, -50%) rotate(-90deg) scale(1.05);
+            box-shadow: -6px 6px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .section-title { font-size: 2rem; }
+            .container { padding: 0 1.5rem; }
+            section { padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Hi, I'm <span>Indira Sri Harshini Lanka</span></h1>
+            <p class="hero-subtitle">B.Tech Computer Science & Engineering Student</p>
+            
+            <div class="hero-details">
+                <p>Roll No: RA2411003050022</p>
+                <p>Email: <a href="mailto:harshinilanka07@gmail.com" style="color: var(--primary-accent)">harshinilanka07@gmail.com</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/harshini-lanka-2a469831b/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="glass-card skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="tag-container">
+                        <span class="tag">C++</span>
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Development</h3>
+                    <div class="tag-container">
+                        <span class="tag">MERN Stack</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Socket.io</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Other tools</h3>
+                    <div class="tag-container">
+                        <span class="tag">DSA</span>
+                        <span class="tag">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="academic">
+        <div class="container">
+            <h2 class="section-title">Academics</h2>
+            <div class="glass-card academic-info">
+                <p class="university-name">SRM University, Tiruchirappalli</p>
+                <p style="color: var(--text-secondary);">B.Tech CSE | 4th Semester</p>
+                <div class="cgpa-display">9.7</div>
+                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--text-secondary);">Current CGPA</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-grid">
+                
+                <div class="glass-card project-card">
+                    <div>
+                        <h3>Youtube Clone</h3>
+                        <p>A youtube clone application that works the same as Youtube.</p>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">React</span>
+                    </div>
+                </div>
+
+                <div class="glass-card project-card">
+                    <div>
+                        <h3>Nutrio</h3>
+                        <p>A smart food and nutrition application aimed at promoting healthier eating habits, complete with a prepared utility patent application.</p>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">React Native</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
+                
+                <div class="list-item">
+                    <i class="fas fa-certificate"></i>
+                    <div class="list-content">
+                        <h4>Supervised Machine Learning by Stanford</h4>
+                        <p>Platform: Coursera</p>
+                        <img src="image copy.png" alt="Stanford Coursera Certificate" class="certificate-img">
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <i class="fas fa-certificate"></i>
+                    <div class="list-content">
+                        <h4>Introduction to Java Programming</h4>
+                        <p>Platform: Coursera</p>
+                        <img src="WhatsApp Image 2026-02-27 at 11.38.12 AM.jpeg" alt="Java Coursera Certificate" class="certificate-img">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="container">
+            <h2 class="section-title">Achievements</h2>
+            <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
+                <h3 class="sub-entry">Competitions</h3>
+                
+                <div class="list-item">
+                    <i class="fas fa-trophy"></i>
+                    <div class="list-content">
+                        <h4>ACM Poster Presentation 2025</h4>
+                        <p>Won 2nd prize developing a poster on "Data Science and it's Applications in Real Life"</p>
+                        
+                        <div class="rotated-img-wrapper">
+                            <img src="image.png" alt="ACM Certificate" class="certificate-img" id="acm-poster">
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <i class="fas fa-code"></i>
+                    <div class="list-content">
+                        <h4>Botify Hackathon</h4>
+                        <p>Built a Health Chatbot and won 2nd prize</p>
+                        <img src="WhatsApp Image 2026-02-27 at 11.12.28 AM.jpeg" alt="Botify Certificate" class="certificate-img">
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <i class="fas fa-code"></i>
+                    <div class="list-content">
+                        <h4>Confluence 2k26</h4>
+                        <p>1st Prize</p>
+                        <img src="WhatsApp Image 2026-02-27 at 11.11.22 AM.jpeg" alt="Confluence Certificate" class="certificate-img">
+                    </div>
+                </div>
+                <div class="list-item">
+                    <i class="fas fa-code"></i>
+                    <div class="list-content">
+                        <h4>NoobFest 2k26</h4>
+                        <p>1st Prize</p>
+                        <img src="WhatsApp Image 2026-02-27 at 11.11.09 AM.jpeg" alt="Confluence Certificate" class="certificate-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Indira Sri Harshini. Designed for aesthetic impact.</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html> 
